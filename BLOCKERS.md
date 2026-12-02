@@ -63,9 +63,9 @@ updated by the stage 2 fix run, 2 Dec 2026.
    `KerrMetricChristoffel.lean`, `KerrMetricRicci.lean`, and
    `KerrMetricRicciFinal.lean` (declaration names unchanged).
    `SobolevEmbeddings.lean` is split into `SobolevEmbeddings.lean`
-   and `SobolevEmbeddingClosure.lean`. `EnergyCurrents.lean` at
-   979 lines was left whole, at the edge of the guide's rule of
-   thumb.
+   and `SobolevEmbeddingClosure.lean`. `EnergyCurrents.lean` was
+   left whole (979 lines as staged, 924 after the header pass),
+   at the edge of the guide's rule of thumb.
 8. Header pass not done.
    Owner: this project. State: closed by the stage 2 fix run,
    2 Dec 2026, with one recorded exception.
