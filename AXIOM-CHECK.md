@@ -1,6 +1,6 @@
 # Axiom check
 
-State as of 1 Dec 2026.
+State as of 2 Dec 2026 (stage 2 fix run).
 
 ## Source library state
 
@@ -17,13 +17,18 @@ State as of 1 Dec 2026.
 
 ## Staged tree state
 
-- The Lean files in this repo match the live source tree file by
-  file. Sizes were checked against the live tree listing on
-  1 Dec 2026 and matched exactly.
-- This repo runs its own axiom check in CI on every push:
-  `.github/workflows/lean.yml` runs `AxiomCheck.lean`, which
-  prints the axioms of headline theorems, and fails the job if
-  `sorryAx` appears in the output.
-- The first CI run on this repo is pending at staging time.
-  Its output replaces this note's pending line once it lands.
-  See BLOCKERS.md item 13.
+- CI runs `test/AxiomCheck.lean` on every push: it prints the axioms
+  of the three headline theorems (`minkowski_leviCivita`,
+  `sobolevBridge_proved`, `KerrMetric.kerrRicci_eq_zero`), and the
+  workflow fails the job if the output names any axiom outside
+  `propext`, `Classical.choice`, and `Quot.sound`.
+- Comprehensive check, run locally on 2 Dec 2026 against the staged
+  tree as fixed by the stage 2 fix run: `test/AxiomCheckAll.lean`
+  carries one `#print axioms` line for every declaration in the
+  library (1,137 names, generated from the compiled environment).
+  Output: 1,137 lines, no `sorryAx`, and every declaration's axiom
+  list is inside the three standard axioms. The headline check
+  prints exactly `[propext, Classical.choice, Quot.sound]` for each
+  of its three theorems.
+- The full library build for this tree state completed at exit 0
+  (6,624 jobs) with no `sorry` in the library sources.
